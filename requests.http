@@ -84,3 +84,30 @@ DELETE http://localhost:8080/api/itens/21
 
 ### 17 - Remover item inexistente
 DELETE http://localhost:8080/api/itens/21
+
+### T01 - Listar tipos
+GET http://localhost:8080/api/tipos
+
+### T02 - Buscar tipo por id
+GET http://localhost:8080/api/tipos/1
+
+### T03 - Buscar tipo inexistente
+GET http://localhost:8080/api/tipos/999
+
+### T04 - Criar tipo válido
+POST http://localhost:8080/api/tipos
+Content-Type: application/json
+
+{"nome": "Ferramenta"}
+
+### T05 - Criar tipo com nome repetido
+POST http://localhost:8080/api/tipos
+Content-Type: application/json
+
+{"nome": "Ferramenta"}
+
+### T06 - Criar tipo com nome vazio
+POST http://localhost:8080/api/tipos
+Content-Type: application/json
+
+{"nome": ""}
