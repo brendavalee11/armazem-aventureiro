@@ -1,5 +1,7 @@
 # armazem-aventureiro
 
+API REST em Java (Spring Boot) e interface web para o livro de registros do armazém **A Forja & o Frasco**.
+
 ## 1. A Forja & o Frasco
 
 Em **Valed'água**, cidade comercial costeira por onde passam aventureiros de todas as origens, existe um armazém conhecido por abastecer desde o viajante iniciante até o explorador veterano: **A Forja & o Frasco**.
@@ -10,7 +12,27 @@ O armazém reúne armas, armaduras, poções, acessórios mágicos e relíquias,
 
 Para não perder o controle do estoque, Nilo mantém cuidadosamente o **livro de registros do armazém** — e é ele que esta API representa. Aqui, mercadorias podem ser cadastradas, consultadas, atualizadas e retiradas de circulação, sempre com as regras do Armazém.
 
-## 2. Como compilar e rodar
+## 2. Estrutura do repositório
+
+```
+armazem-aventureiro/
+├── backend/        API REST em Java (Spring Boot)
+├── frontend/       Interface web (HTML, CSS e JavaScript)
+├── evidencias/     Capturas de tela das operações e das telas
+├── requests.http   Requisições prontas para testar a API
+└── README.md
+```
+
+O `backend/` segue a organização em camadas:
+
+| Pacote | Responsabilidade |
+|---|---|
+| `model` | Entidades JPA e enums |
+| `repository` | Acesso ao banco (Spring Data JPA) |
+| `controller` | Rotas REST |
+| `exception` | Exceções do domínio e tratamento global de erros |
+
+## 3. Como rodar a API (backend)
 
 ### Requisitos
 
@@ -19,15 +41,17 @@ Para não perder o controle do estoque, Nilo mantém cuidadosamente o **livro de
 
 ### Subir a aplicação
 
-Na raiz do projeto:
+A partir da raiz do repositório, entre na pasta `backend/`:
 
 **Windows (PowerShell ou CMD):**
 ```powershell
+cd backend
 .\mvnw.cmd spring-boot:run
 ```
 
 **macOS / Linux:**
 ```bash
+cd backend
 ./mvnw spring-boot:run
 ```
 
@@ -44,6 +68,8 @@ O banco é **em memória** (H2), então os dados são recriados a cada inicializ
 
 ### Rodar os testes
 
+Dentro da pasta `backend/`:
+
 **Windows:**
 ```powershell
 .\mvnw.cmd clean test
@@ -56,7 +82,13 @@ O banco é **em memória** (H2), então os dados são recriados a cada inicializ
 
 A saída deve terminar com **BUILD SUCCESS**.
 
-## 3. Entidade e campos
+## 4. Como abrir a interface (frontend)
+
+_Em construção._
+
+## 5. Entidades e relacionamento
+
+### Item
 
 A entidade `Item` representa uma mercadoria do Armazém. A tabela no banco se chama `item`.
 
@@ -68,7 +100,15 @@ A entidade `Item` representa uma mercadoria do Armazém. A tabela no banco se ch
 | `preco` | `BigDecimal` | Sim | Maior ou igual a zero |
 | `nivelMinimo` | `Integer` | Não | Entre 1 e 100 |
 
-## 4. Rotas da API
+### TipoItem
+
+_Em construção._
+
+### Relacionamento
+
+_Em construção._
+
+## 6. Rotas da API
 
 | Método | Rota | Descrição | Status |
 |---|---|---|---|
@@ -78,7 +118,9 @@ A entidade `Item` representa uma mercadoria do Armazém. A tabela no banco se ch
 | `PUT` | `/api/itens/{id}` | Atualiza um item por completo | `200`, `400`, `404`, `409` |
 | `DELETE` | `/api/itens/{id}` | Remove um item | `204`, `404` |
 
-## 5. Exemplos de JSON
+_As rotas de `/api/tipos` serão acrescentadas aqui._
+
+## 7. Exemplos de JSON
 
 ### POST `/api/itens` — criar (201)
 
@@ -247,7 +289,7 @@ Resposta (409):
 }
 ```
 
-## 6. Exemplos de cURL
+## 8. Exemplos de cURL
 
 > No Windows, use **`curl.exe`** (não `curl`, que ali é apelido de outro comando). Para o corpo JSON, grave-o num arquivo e use `--data-binary "@arquivo.json"`, fora da pasta do projeto.
 
@@ -291,6 +333,10 @@ curl.exe -i -X PUT http://localhost:8080/api/itens/21 -H "Content-Type: applicat
 curl.exe -i -X DELETE http://localhost:8080/api/itens/21
 ```
 
-## 7. Evidências
+## 9. A interface
+
+_Em construção._
+
+## 10. Evidências
 
 As capturas de tela com as respostas de cada operação (incluindo os erros) estão na pasta [`evidencias/`](evidencias/).
