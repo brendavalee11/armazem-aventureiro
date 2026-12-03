@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Forja &amp; o Frasco | Livro de Registros</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>A Forja &amp; o Frasco</h1>
+    <p>Livro de registros do armazém</p>
+  </header>
+  
+  <main class="conteudo">
+    <div id="alerta" class="alerta oculto" role="alert"></div>
+    
+    <section class="barra">
+      <form id="form-busca" class="busca">
+        <input type="search" id="busca-nome" placeholder="Buscar mercadoria pelo nome" aria-label="Buscar mercadoria pelo nome">
+        <button type="submit">Buscar</button>
+        <button type="button" id="btn-limpar-busca">Limpar</button>
+      </form>
+      <button type="button" id="btn-novo" class="primario">Nova mercadoria</button>
+    </section>
+
+    <section class="tabela-area">
+      <table id="tabela-itens">
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Raridade</th>
+            <th class="num">Preço</th>
+            <th class="num">Nível mínimo</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+      <p id="mensagem-vazia" class="vazio oculto">Nenhuma mercadoria encontrada nas prateleiras.</p>
+    </section>
+
+    <section id="painel-form" class="painel oculto">
+      <h2 id="titulo-form">Nova mercadoria</h2>
+      <form id="form-item" novalidate>
+        <input type="hidden" id="item-id">
+        
+        <label for="item-nome">Nome <span class="obrigatorio">*</span></label>
+        <input type="text" id="item-nome" maxlength="100">
+        
+        <label for="item-tipo">Tipo <span class="obrigatorio">*</span></label>
+        <select id="item-tipo"></select>
+        
+        <label for="item-raridade">Raridade <span class="obrigatorio">*</span></label>
+        <select id="item-raridade">
+          <option value="">Selecione a raridade</option>
+          <option value="COMUM">Comum</option>
+          <option value="INCOMUM">Incomum</option>
+          <option value="RARO">Raro</option>
+          <option value="EPICO">Épico</option>
+          <option value="LENDARIO">Lendário</option>
+        </select>
+        
+        <label for="item-preco">Preço (R$) <span class="obrigatorio">*</span></label>
+        <input type="number" id="item-preco" step="0.01" min="0">
+        
+        <label for="item-nivel">Nível mínimo (1 a 100)</label>
+        <input type="number" id="item-nivel" min="1" max="100">
+        
+        <div class="acoes-form">
+          <button type="submit" class="primario">Salvar</button>
+          <button type="button" id="btn-cancelar">Cancelar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
