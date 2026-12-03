@@ -5,7 +5,7 @@ const ROTULOS_RARIDADE = {
   EPICO: "Épico",
   LENDARIO: "Lendário"
 };
-const formatadorPreco = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+const formatadorPreco = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });gi
 let temporizadorAlerta = null;
 
 function elemento(id) {
@@ -72,7 +72,7 @@ function renderizarTabela(itens, aoEditar, aoExcluir) {
     celulaRaridade.appendChild(selo);
     linha.appendChild(celulaRaridade);
     
-    linha.appendChild(criarCelula(formatadorPreco.format(item.preco), "num"));
+    linha.appendChild(criarCelula(formatadorPreco.format(item.preco) + " PO", "num"));
     linha.appendChild(criarCelula(item.nivelMinimo === null ? "-" : item.nivelMinimo, "num"));
     
     const celulaAcoes = document.createElement("td");
