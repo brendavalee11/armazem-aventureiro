@@ -31,6 +31,33 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(corpo);
     }
 
+        @ExceptionHandler(TipoItemNaoEncontradoException.class)
+    public ResponseEntity<ErroResposta> tratarTipoNaoEncontrado(TipoItemNaoEncontradoException ex) {
+        ErroResposta corpo = new ErroResposta(
+                HttpStatus.NOT_FOUND.value(),
+                "Tipo não encontrado",
+                List.of(ex.getMessage()));
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(corpo);
+    }
+
+    @ExceptionHandler(TipoItemDuplicadoException.class)
+    public ResponseEntity<ErroResposta> tratarTipoDuplicado(TipoItemDuplicadoException ex) {
+        ErroResposta corpo = new ErroResposta(
+                HttpStatus.CONFLICT.value(),
+                "Nome duplicado",
+                List.of(ex.getMessage()));
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(corpo);
+    }
+
+    @ExceptionHandler(TipoItemInvalidoException.class)
+    public ResponseEntity<ErroResposta> tratarTipoInvalido(TipoItemInvalidoException ex) {
+        ErroResposta corpo = new ErroResposta(
+                HttpStatus.BAD_REQUEST.value(),
+                "Dados inválidos",
+                List.of(ex.getMessage()));
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(corpo);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErroResposta> tratarValidacao(MethodArgumentNotValidException ex) {
         List<String> mensagens = ex.getBindingResult().getFieldErrors().stream().map(FieldError::getDefaultMessage).toList();

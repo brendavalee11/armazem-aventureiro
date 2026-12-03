@@ -84,3 +84,69 @@ DELETE http://localhost:8080/api/itens/21
 
 ### 17 - Remover item inexistente
 DELETE http://localhost:8080/api/itens/21
+
+### T01 - Listar tipos
+GET http://localhost:8080/api/tipos
+
+### T02 - Buscar tipo por id
+GET http://localhost:8080/api/tipos/1
+
+### T03 - Buscar tipo inexistente
+GET http://localhost:8080/api/tipos/999
+
+### T04 - Criar tipo válido
+POST http://localhost:8080/api/tipos
+Content-Type: application/json
+
+{"nome": "Ferramenta"}
+
+### T05 - Criar tipo com nome repetido
+POST http://localhost:8080/api/tipos
+Content-Type: application/json
+
+{"nome": "Ferramenta"}
+
+### T06 - Criar tipo com nome vazio
+POST http://localhost:8080/api/tipos
+Content-Type: application/json
+
+{"nome": ""}
+
+### I01 - Buscar itens por nome
+GET http://localhost:8080/api/itens?nome=Espada
+
+### I02 - Criar item com tipo válido
+POST http://localhost:8080/api/itens
+Content-Type: application/json
+
+{
+  "nome": "Machado de Batalha",
+  "raridade": "RARO",
+  "preco": 500.00,
+  "nivelMinimo": 15,
+  "tipo": { "id": 1 }
+}
+
+### I03 - Criar item com tipo inexistente
+POST http://localhost:8080/api/itens
+Content-Type: application/json
+
+{
+  "nome": "Machado Quebrado",
+  "raridade": "COMUM",
+  "preco": 10.00,
+  "nivelMinimo": 1,
+  "tipo": { "id": 999 }
+}
+
+### I04 - Criar item sem o ID do tipo
+POST http://localhost:8080/api/itens
+Content-Type: application/json
+
+{
+  "nome": "Machado sem Tipo",
+  "raridade": "COMUM",
+  "preco": 10.00,
+  "nivelMinimo": 1,
+  "tipo": {}
+}
