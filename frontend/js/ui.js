@@ -5,7 +5,7 @@ const ROTULOS_RARIDADE = {
   EPICO: "Épico",
   LENDARIO: "Lendário"
 };
-const formatadorPreco = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });gi
+const formatadorPreco = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
 let temporizadorAlerta = null;
 
 function elemento(id) {
