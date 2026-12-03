@@ -15,6 +15,10 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+
 @Entity
 public class Item {
 
@@ -43,6 +47,11 @@ public class Item {
     @Max(value = 100, message = "Esse requisito não cabe nas regras do armazém! O nível mínimo deve estar entre 1 e 100.")
 
     private Integer nivelMinimo;
+
+    @NotNull(message = "Nilo precisa saber de que tipo é a mercadoria! Informe o tipo do item, por exemplo: \"tipo\": {\"id\": 1}.")
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
+    @JoinColumn(name = "tipo_id")
+    private TipoItem tipo;
 
     public Long getId() {
         return id;
@@ -82,5 +91,13 @@ public class Item {
 
     public void setNivelMinimo(Integer nivelMinimo) {
         this.nivelMinimo = nivelMinimo;
+    }
+
+    public TipoItem getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(TipoItem tipo) {
+        this.tipo = tipo;
     }
 }
